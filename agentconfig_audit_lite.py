@@ -15,7 +15,8 @@ Read-only, plain text report, exit 1 when something is found. One file,
 Python 3.9+ standard library only. MIT License.
 
 Full version (machine-wide config discovery, JSON/SARIF reports, fix
-commands, more checks): https://py-forge.com/products/agentconfig-audit-mcp-and-rules-scanner
+commands, more checks):
+https://py-forge.com/products/agentconfig-audit-mcp-and-rules-scanner?utm_source=github&utm_medium=cli&utm_campaign=agentconfig-audit-lite
 """
 
 from __future__ import annotations
@@ -27,7 +28,12 @@ import re
 import sys
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
+
+PRO_URL = (
+    "https://py-forge.com/products/agentconfig-audit-mcp-and-rules-scanner"
+    "?utm_source=github&utm_medium=cli&utm_campaign=agentconfig-audit-lite"
+)
 
 SKIP_DIRS = {".git", ".hg", ".svn", "node_modules", ".venv", "venv", "env",
              "__pycache__", "build", "dist", ".tox", ".mypy_cache", ".next"}
@@ -332,7 +338,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(
         prog="agentconfig-audit-lite",
         description="Read-only audit of MCP configs and AI agent rule files in one project dir. "
-                    "Exit 0 = clean, 1 = findings, 2 = usage error.")
+                    "Exit 0 = clean, 1 = findings, 2 = usage error.",
+        epilog=("Full version (machine-wide discovery, JSON/SARIF, fix commands):\n"
+                + PRO_URL),
+        formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("project", nargs="?", default=".", help="project directory to scan (default: .)")
     ap.add_argument("--file", action="append", default=[], metavar="PATH",
                     help="also check this config file, e.g. ~/.cursor/mcp.json (repeatable)")

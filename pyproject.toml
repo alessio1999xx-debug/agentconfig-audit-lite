@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentconfig-audit-lite"
-version = "0.1.0"
+version = "0.1.1"
 description = "Audit MCP config for secrets: plaintext tokens and unpinned npx/uvx servers in .mcp.json and CLAUDE.md."
 readme = "README.md"
 license = "MIT"
